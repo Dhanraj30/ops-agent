@@ -17,7 +17,7 @@ bound to a hash of the exact proposal, idempotency keys persisted before any mut
 ambiguous results, scenario-based eval set, retrieved text is evidence only (never instructions), permissions enforced
 in code not prompts.
 
-Status: **M1 skeleton ✅ (2026-12-23)**. 11 tests. Image 451 MB. Container start → listening 167 ms. Heartbeat job
+Status: **M1 skeleton ✅ (2026-12-23)**, pushed to github.com/Dhanraj30/ops-agent, CI green (test + docker jobs). 11 tests. Image 451 MB. Container start → listening 167 ms. Heartbeat job
 enqueue → pickup p50 2 ms (20 jobs). `/ready` p50 1.5 ms (50 curl requests through Docker Desktop).
 
 ## Conventions
