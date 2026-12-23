@@ -13,6 +13,40 @@ audit log of every step.
 TypeScript (Node 26, ESM) · Fastify 5 · PostgreSQL 17 + Drizzle ORM · Redis 7 + BullMQ 6 · zod · pino · Vitest ·
 Docker Compose · GitHub Actions
 
+## Architecture (Milestone 1)
+
+```mermaid
+flowchart LR
+    client["Client<br/>curl · dashboard (M7)"]
+
+    subgraph api["API process · Fastify (src/server.ts)"]
+        direction TB
+        cfg["zod config · request ids<br/>pino logs"] --> routes["/health · /ready<br/>POST /jobs/ping · GET /jobs/:id"]
+    end
+
+    subgraph stores["State"]
+        direction TB
+        pg[("PostgreSQL 17<br/>runs · __drizzle_migrations")]
+        redis[("Redis 7<br/>BullMQ queue · job state")]
+    end
+
+    subgraph worker["Worker process (src/worker.ts)"]
+        direction TB
+        w["BullMQ Worker<br/>heartbeat · concurrency 5<br/>attempts 3 · exp. backoff"]
+    end
+
+    migrate["migrate (one-shot)<br/>drizzle/*.sql"] -. "runs before api + worker" .-> pg
+
+    client -- "HTTP" --> routes
+    routes -- "select 1 (readiness)" --> pg
+    routes -- "add job · PING · getJob" --> redis
+    redis -- "blocked wait → pickup" --> w
+    w -- "return value" --> redis
+```
+
+Two processes, two stores. The API never does the work: it enqueues and answers `202`. The worker is its own process so
+it can scale, fail and (from Milestone 4) be killed and resumed independently.
+
 ## Run locally
 
 ```bash
