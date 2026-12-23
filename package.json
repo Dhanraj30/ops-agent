@@ -1,0 +1,50 @@
+{
+  "name": "ops-agent",
+  "version": "1.0.0",
+  "description": "Autonomous operations agent: plans, calls typed tools, pauses for human approval, retries, full audit log",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "tsx watch src/server.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "typecheck": "tsc -p tsconfig.eslint.json",
+    "lint": "eslint .",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:check": "drizzle-kit check",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@fastify/sensible": "^6.0.8",
+    "bullmq": "^6.9.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "ioredis": "^6.2.0",
+    "pino": "^10.4.0",
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.17.0",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
